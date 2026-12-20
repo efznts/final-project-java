@@ -1,0 +1,18 @@
+package ru.urfu.student.energy.model;
+
+public record Measurement(String name, double energy, EnergyLevel level)
+        implements Comparable<Measurement> {
+
+    public Measurement {
+        if (name == null || name.isEmpty()) {
+            throw new IllegalArgumentException("Название не указано");
+        }
+        if (energy < 0) {
+            throw new IllegalArgumentException("Энергия не может быть отрицательной");
+        }
+    }
+
+    public int compareTo(Measurement other) {
+        return Double.compare(this.energy, other.energy);
+    }
+}

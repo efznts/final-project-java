@@ -1,0 +1,53 @@
+package ru.urfu.student.energy.model;
+
+public abstract class Body implements Comparable<Body> {
+
+    private final String name;
+    private final double mass;
+    private final double speed;
+
+    protected Body(String name, double mass, double speed) {
+        if (name == null || name.isEmpty()) {
+            throw new IllegalArgumentException("Название не указано");
+        }
+        if (mass <= 0) {
+            throw new IllegalArgumentException("Масса должна быть больше 0");
+        }
+        if (speed < 0) {
+            throw new IllegalArgumentException("Скорость не может быть отрицательной");
+        }
+        this.name = name;
+        this.mass = mass;
+        this.speed = speed;
+    }
+
+    public abstract double energy();
+
+    public abstract String getType();
+
+    public abstract String getExtra();
+
+    public EnergyLevel getLevel() {
+        return EnergyLevel.of(energy());
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getMass() {
+        return mass;
+    }
+
+    public double getSpeed() {
+        return speed;
+    }
+
+    public int compareTo(Body other) {
+        return Double.compare(this.energy(), other.energy());
+    }
+
+    public String toString() {
+        return name + ": масса=" + mass + " кг, скорость=" + speed + " м/с";
+    }
+}
